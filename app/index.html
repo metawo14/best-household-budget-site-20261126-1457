@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakuKeluarga — Anggaran Rumah Tangga Keluarga Mahendra</title>
+<meta name="description" content="SakuKeluarga: ringkasan, pemasukan, pengeluaran, anggaran, tujuan tabungan, transaksi, dan laporan bulanan Keluarga Mahendra. Berjalan tanpa jaringan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1 class="brand">Saku<em>Keluarga</em></h1>
+    <p class="tagline">Anggaran rumah tangga Keluarga Mahendra &middot; November 2026 &middot; Semua angka dihitung dari daftar transaksi</p>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Bagian situs">
+  <div class="wrap">
+    <a href="#ringkasan">Ringkasan</a>
+    <a href="#pemasukan">Pemasukan</a>
+    <a href="#pengeluaran">Pengeluaran</a>
+    <a href="#anggaran">Anggaran</a>
+    <a href="#tujuan">Tujuan</a>
+    <a href="#transaksi">Transaksi</a>
+    <a href="#laporan">Laporan</a>
+  </div>
+</nav>
+<main>
+  <p id="status" role="status"></p>
+
+  <section id="ringkasan" aria-labelledby="ringkasan-judul">
+    <h2 id="ringkasan-judul">Ringkasan November 2026</h2>
+    <p class="section-intro">Uang masuk, uang keluar, dan sisa uang keluarga bulan ini. Ubah apa pun di bawah — angka di sini ikut berubah karena semuanya dihitung dari transaksi.</p>
+    <div class="stat-grid">
+      <article class="stat-card income">
+        <h3>Total Pemasukan</h3>
+        <p class="stat-value" id="stat-income">Rp0</p>
+        <p class="stat-sub">Gaji, usaha sampingan, dan bunga tabungan</p>
+      </article>
+      <article class="stat-card">
+        <h3>Total Pengeluaran</h3>
+        <p class="stat-value" id="stat-expense">Rp0</p>
+        <p class="stat-sub">Belanja, tagihan, dan tabungan bulan ini</p>
+      </article>
+      <article class="stat-card remaining">
+        <h3>Sisa Uang Bulan Ini</h3>
+        <p class="stat-value" id="stat-remaining">Rp0</p>
+        <p class="stat-sub" id="stat-remaining-sub"></p>
+      </article>
+    </div>
+    <div class="usage">
+      <p id="usage-text"></p>
+      <div class="bar big"><span id="usage-bar" style="width:0%"></span></div>
+    </div>
+    <h3>Tiga pengeluaran terbesar bulan ini</h3>
+    <ol class="top-list" id="top-categories"></ol>
+    <p class="compare" id="month-compare"></p>
+  </section>
+
+  <section id="pemasukan" aria-labelledby="pemasukan-judul">
+    <h2 id="pemasukan-judul">Pemasukan</h2>
+    <p class="section-intro">Dari mana uang keluarga berasal bulan ini. Tambah sumber baru lewat formulir di bawah — total di ringkasan ikut bertambah.</p>
+    <p id="income-count"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Sumber</th><th class="num">Jumlah</th></tr></thead>
+        <tbody id="income-rows"></tbody>
+        <tfoot><tr><td colspan="2">Total pemasukan November 2026</td><td class="num" id="income-total">Rp0</td></tr></tfoot>
+      </table>
+    </div>
+    <form id="form-income" class="form-card">
+      <h3>Tambah pemasukan</h3>
+      <div class="form-row">
+        <label class="grow">Nama sumber
+          <input id="inc-name" type="text" placeholder="cth: Gaji lembur" maxlength="80">
+        </label>
+        <label>Jumlah (Rp)
+          <input id="inc-amount" class="money-input" type="number" min="1000" step="1000" placeholder="500000">
+        </label>
+        <button type="submit">Tambah pemasukan</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="pengeluaran" aria-labelledby="pengeluaran-judul">
+    <h2 id="pengeluaran-judul">Pengeluaran per Kategori</h2>
+    <p class="section-intro">Delapan kategori pengeluaran keluarga bulan November 2026, lengkap dengan jumlah transaksi dan pemakaian anggarannya.</p>
+    <div class="cat-grid" id="expense-grid"></div>
+  </section>
+
+  <section id="anggaran" aria-labelledby="anggaran-judul">
+    <h2 id="anggaran-judul">Anggaran Bulanan</h2>
+    <p class="section-intro">Batas belanja tiap kategori untuk November 2026. Ubah batasnya di kolom, tekan Simpan, dan progresnya langsung diperbarui.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kategori</th><th class="num">Terpakai</th><th>Batas anggaran (Rp)</th><th class="num">Sisa</th><th>Progres</th></tr></thead>
+        <tbody id="budget-rows"></tbody>
+        <tfoot><tr>
+          <td>Total</td>
+          <td class="num" id="budget-total-spent">Rp0</td>
+          <td class="num" id="budget-total-limit">Rp0</td>
+          <td class="num" id="budget-total-left">Rp0</td>
+          <td id="budget-total-pct"></td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="tujuan" aria-labelledby="tujuan-judul">
+    <h2 id="tujuan-judul">Tujuan Tabungan</h2>
+    <p class="section-intro">Apa yang sedang ditabung keluarga. Menambah tabungan ke sebuah tujuan juga mencatatnya sebagai pengeluaran kategori Tabungan di daftar transaksi.</p>
+    <div class="goal-grid" id="goal-list"></div>
+  </section>
+
+  <section id="transaksi" aria-labelledby="transaksi-judul">
+    <h2 id="transaksi-judul">Daftar Transaksi</h2>
+    <p class="section-intro">Semua pemasukan dan pengeluaran, November dan Oktober 2026. Saring per kategori atau bulan, cari berdasarkan keterangan, ubah atau hapus baris mana pun.</p>
+    <div class="filters">
+      <label>Kategori
+        <select id="filter-category">
+          <option value="semua">Semua kategori</option>
+          <option value="pemasukan">Pemasukan</option>
+          <option value="makanan">Makanan</option>
+          <option value="transportasi">Transportasi</option>
+          <option value="rumah">Rumah</option>
+          <option value="tagihan">Tagihan</option>
+          <option value="hiburan">Hiburan</option>
+          <option value="kesehatan">Kesehatan</option>
+          <option value="pendidikan">Pendidikan</option>
+          <option value="tabungan">Tabungan</option>
+        </select>
+      </label>
+      <label>Bulan
+        <select id="filter-month">
+          <option value="2026-11" selected>November 2026</option>
+          <option value="2026-10">Oktober 2026</option>
+          <option value="semua">Semua bulan</option>
+        </select>
+      </label>
+      <label class="grow">Cari keterangan
+        <input id="filter-text" type="search" placeholder="cth: bensin, listrik, SPP">
+      </label>
+    </div>
+    <p id="tx-count"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="num">Jumlah</th><th>Jenis</th><th>Aksi</th></tr></thead>
+        <tbody id="tx-rows"></tbody>
+      </table>
+    </div>
+    <form id="form-tx" class="form-card">
+      <h3>Tambah transaksi</h3>
+      <div class="form-row">
+        <label>Tanggal
+          <input id="tx-date" type="date" value="2026-11-26">
+        </label>
+        <label class="grow">Keterangan
+          <input id="tx-desc" type="text" placeholder="cth: Belanja mingguan di pasar" maxlength="80">
+        </label>
+        <label>Kategori
+          <select id="tx-category">
+            <option value="makanan">Makanan</option>
+            <option value="transportasi">Transportasi</option>
+            <option value="rumah">Rumah</option>
+            <option value="tagihan">Tagihan</option>
+            <option value="hiburan">Hiburan</option>
+            <option value="kesehatan">Kesehatan</option>
+            <option value="pendidikan">Pendidikan</option>
+            <option value="tabungan">Tabungan</option>
+          </select>
+        </label>
+        <label>Jenis
+          <select id="tx-kind">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+        </label>
+        <label>Jumlah (Rp)
+          <input id="tx-amount" class="money-input" type="number" min="1000" step="1000" placeholder="100000">
+        </label>
+        <button type="submit">Tambah transaksi</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="laporan" aria-labelledby="laporan-judul">
+    <h2 id="laporan-judul">Laporan Bulanan</h2>
+    <p class="section-intro">Perbandingan pengeluaran November 2026 dengan Oktober 2026, per kategori.</p>
+    <div id="report-chart"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kategori</th><th class="num">November 2026</th><th class="num">Oktober 2026</th><th class="num">Selisih</th><th class="num">Perubahan</th></tr></thead>
+        <tbody id="report-rows"></tbody>
+        <tfoot><tr>
+          <td>Total pengeluaran</td>
+          <td class="num" id="report-total-nov">Rp0</td>
+          <td class="num" id="report-total-okt">Rp0</td>
+          <td class="num" id="report-total-diff">Rp0</td>
+          <td></td>
+        </tr></tfoot>
+      </table>
+    </div>
+    <h3>Yang perlu diperhatikan</h3>
+    <ul class="report-notes" id="report-notes"></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SakuKeluarga — situs anggaran rumah tangga Keluarga Mahendra, November 2026.</p>
+    <p>Berjalan sepenuhnya tanpa jaringan: semua file ada di situs ini, dan setiap total dihitung dari daftar transaksi di atas.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
