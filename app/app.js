@@ -128,7 +128,9 @@ function renderIncome() {
     .filter(function (t) { return t.kind === "income" && monthOf(t.date) === "2026-11"; })
     .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   const total = rows.reduce(function (s, t) { return s + t.amount; }, 0);
-  $("income-rows").innerHTML = rows.map(function (t) {
+  $("income-rows").innerHTML = rows.length === 0
+    ? "<tr><td colspan=\"3\">Belum ada pemasukan bulan ini. Tambahkan sumber pemasukan lewat formulir di bawah.</td></tr>"
+    : rows.map(function (t) {
     return "<tr><td>" + fmtDate(t.date) + "</td><td>" + esc(t.desc) + "</td><td class=\"num\">" + rupiah(t.amount) + "</td></tr>";
   }).join("");
   $("income-total").textContent = rupiah(total);
@@ -221,6 +223,10 @@ function visibleTransactions() {
 function renderTransactions() {
   const rows = visibleTransactions();
   $("tx-count").textContent = "Menampilkan " + rows.length + " dari " + state.transactions.length + " transaksi";
+  if (rows.length === 0) {
+    $("tx-rows").innerHTML = "<tr><td colspan=\"6\">Tidak ada transaksi yang cocok dengan saringan ini. Ubah kategori, bulan, atau kata kunci pencariannya.</td></tr>";
+    return;
+  }
   $("tx-rows").innerHTML = rows.map(function (t) {
     if (state.editingId === t.id) {
       const catOptions = (t.kind === "income" ? ["pemasukan"] : DATA.categories.map(function (c) { return c.id; }))
